@@ -1,7 +1,6 @@
 $(function () {
   'use strict';
 
-  /*1. STORAGE HELPERS*/
   var KEY = { users: 'pf_users', session: 'pf_session', orders: 'pf_orders',
               msgs: 'pf_messages', reset: 'pf_reset', wish: 'pf_wishlist', lock: 'pf_lock' };
 
@@ -11,7 +10,7 @@ $(function () {
   }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
-  // seed one demo account so the Login form can be tested immediately
+
   (function seed() {
     var users = load(KEY.users, []);
     if (!users.some(function (u) { return u.username === 'demo'; })) {
@@ -38,9 +37,7 @@ $(function () {
 
   function rupiah(n) { return 'Rp ' + Number(n).toLocaleString('id-ID'); }
 
-  /* ------------------------------------------------------------------
-     Toast message (small pop-up at the bottom of the screen)
-  ------------------------------------------------------------------ */
+
   var $toast = $('<div id="toast"></div>').appendTo('body');
   var toastTimer;
   function toast(msg, ms) {
@@ -49,9 +46,7 @@ $(function () {
     toastTimer = setTimeout(function () { $toast.fadeOut(300); }, ms || 4500);
   }
 
-  /* ------------------------------------------------------------------
-     Navbar: show "Logout (name)" when logged in
-  ------------------------------------------------------------------ */
+
   (function renderAuthLink() {
     var s = getSession();
     if (s) {
@@ -59,10 +54,7 @@ $(function () {
     }
   })();
 
-  /* ------------------------------------------------------------------
-     2. VALIDATION ENGINE
-     Every input has data-rules="required|email|min:3|match:#pass" ...
-  ------------------------------------------------------------------ */
+
   function fieldValue($el) {
     var type = $el.attr('type');
     if (type === 'radio')    return $('input[name="' + $el.attr('name') + '"]:checked').val() || '';
@@ -79,7 +71,7 @@ $(function () {
   var EMAIL = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
   var PHONE = /^(\+62|62|0)8[0-9]{8,11}$/;
 
-  // returns '' when valid, otherwise an error message
+
   function validate($el) {
     var rules = ($el.attr('data-rules') || '').split('|');
     var v = fieldValue($el), label = labelOf($el), msg = '';
@@ -97,7 +89,7 @@ $(function () {
         }
         return;
       }
-      if (v === '') return; // other rules only run when something was typed
+      if (v === '') return; 
 
       switch (name) {
         case 'name':
@@ -177,39 +169,34 @@ $(function () {
          .html(text).hide().slideDown(250);
   }
 
-  /* ------------------------------------------------------------------
-     3. EVENT LISTENERS
-  ------------------------------------------------------------------ */
 
-  /* ---- (1) FOCUS EVENT : highlight field + show helper hint ---- */
   $(document).on('focus', '.field input, .field textarea, .field select', function () {
     var $f = $(this).closest('.field');
-    $f.addClass('is-focused');   // CSS highlights the label + helper hint (no layout shift)
+    $f.addClass('is-focused');   
   });
 
-  /* ---- BLUR (focus lost) : validate the field the user just left ---- */
+
   $(document).on('blur', '.field [data-rules]', function () {
     var $el = $(this), $f = $el.closest('.field');
     $f.removeClass('is-focused');
     if ($el.attr('type') === 'radio') return;
-    // only complain after the user has touched the field
+   
     if ($el.data('touched') || fieldValue($el) !== '') checkField($el);
   });
   $(document).on('input change', '.field [data-rules]', function () { $(this).data('touched', true); });
 
-  /* ---- (2) CHANGE EVENT : select / radio / checkbox -> validate immediately ---- */
+
   $(document).on('change', 'select[data-rules], input[type=radio][data-rules], input[type=checkbox][data-rules]', function () {
     checkField($(this));
   });
 
-  /* ---- (3) KEYPRESS EVENT : stop invalid characters while typing ---- */
   $(document).on('keypress', 'input[data-keys]', function (e) {
     if (e.which === 13 || e.which === 8 || e.which === 0 || e.ctrlKey || e.metaKey) return; // Enter / control keys
     var ch = String.fromCharCode(e.which), mode = $(this).attr('data-keys');
     if (mode === 'digits'  && !/[0-9]/.test(ch)) { e.preventDefault(); flashHint($(this), 'Digits only please.'); }
     if (mode === 'letters' && /[0-9]/.test(ch))  { e.preventDefault(); flashHint($(this), 'Numbers are not allowed here.'); }
   });
-  // also clean pasted text (paste does not fire keypress)
+
   $(document).on('input', 'input[data-keys]', function () {
     var mode = $(this).attr('data-keys'), v = $(this).val();
     var clean = mode === 'digits' ? v.replace(/[^0-9]/g, '') : v.replace(/[0-9]/g, '');
@@ -223,30 +210,29 @@ $(function () {
     $h.data('t', setTimeout(function () { $h.removeClass('warn').text($h.data('orig')); }, 1000));
   }
 
-  /* ---- (4) CLICK EVENT : many small interactions ---- */
-  // show / hide password
+  
   $(document).on('click', '.toggle-pw[data-target]', function () {
     var $i = $($(this).data('target')), show = $i.attr('type') === 'password';
     $i.attr('type', show ? 'text' : 'password');
     $(this).text(show ? 'Hide' : 'Show');
   });
-  // logout
+
   $(document).on('click', '.logout-link', function (e) {
     e.preventDefault();
     clearSession();
     toast('You have been logged out.');
     setTimeout(function () { location.href = 'index.html'; }, 900);
   });
-  // fill demo account on Login page
+ 
   $(document).on('click', '.demo-fill', function () {
     $('#loginId').val('demo').trigger('input'); $('#loginPass').val('demo123').trigger('input');
     $('#formLogin .field').removeClass('has-error').addClass('is-valid').find('.error').text('');
   });
-  // close receipt modal
+ 
   $(document).on('click', '.modal-close, .modal', function (e) {
     if (e.target === this) $('.modal').fadeOut(200);
   });
-  // reset buttons also clear the validation state
+ 
   $(document).on('click', 'button[type=reset]', function () {
     var $form = $(this).closest('form');
     setTimeout(function () {
@@ -259,7 +245,7 @@ $(function () {
     }, 0);
   });
 
-  /* ---- (5) MOUSEMOVE EVENT : 3D tilt + cursor tooltip on book cards ---- */
+ 
   var $tip = $('<div id="cursorTip"></div>').appendTo('body');
   $(document).on('mousemove', '.book-card', function (e) {
     var $c = $(this), off = $c.offset(), w = $c.outerWidth(), h = $c.outerHeight();
@@ -275,8 +261,7 @@ $(function () {
     $tip.hide();
   });
 
-  /* ---- extra KEYUP / INPUT : live feedback ---- */
-  // password strength meter
+
   $(document).on('keyup input', '#regPass, #fpPass', function () {
     var v = $(this).val(), score = 0;
     if (v.length >= 6) score++;
@@ -287,29 +272,25 @@ $(function () {
     var level = v === '' ? '' : score <= 2 ? 'weak' : score <= 3 ? 'medium' : 'strong';
     var text = { '': 'Password strength', weak: 'Weak', medium: 'Medium', strong: 'Strong' }[level];
     $('#pwStrength').attr('class', 'strength ' + level).find('em').text(text);
-    // keep "confirm" field in sync
+  
     var $c = $('#regPass2, #fpPass2');
     if ($c.val()) checkField($c);
   });
-  // character counter for textareas
+
   $(document).on('keyup input', 'textarea[data-counter]', function () {
     var max = $(this).data('counter'), len = $(this).val().length;
     var $cnt = $(this).siblings('.counter');
     if (!$cnt.length) $cnt = $('<span class="counter"></span>').insertAfter(this);
     $cnt.text(len + ' / ' + max).toggleClass('over', len > max);
   });
-  // caps lock warning on login
+
   $(document).on('keyup keypress', '#loginPass', function (e) {
     var on = e.originalEvent && e.originalEvent.getModifierState && e.originalEvent.getModifierState('CapsLock');
     $('#capsWarn').toggle(!!on);
   });
   $(document).on('blur', '#loginPass', function () { $('#capsWarn').hide(); });
 
-  /* ==================================================================
-     4. FORM HANDLERS
-  ================================================================== */
-
-  /* ---------- REGISTER ---------- */
+ 
   $('#formRegister').on('submit', function (e) {
     e.preventDefault();
     var $f = $(this);
@@ -335,7 +316,7 @@ $(function () {
     setTimeout(function () { location.href = 'login.html'; }, 1600);
   });
 
-  /* ---------- LOGIN (with 3-attempt lockout) ---------- */
+
   var attempts = 0, lockTimer = null;
   function startLock(until) {
     var $btn = $('#btnLogin');
@@ -377,7 +358,7 @@ $(function () {
     setTimeout(function () { location.href = 'index.html'; }, 1200);
   });
 
-  /* ---------- FORGOT PASSWORD (2 steps) ---------- */
+ 
   $('#btnSendCode').on('click', function () {
     var $email = $('#fpEmail');
     if (!checkField($email)) { $email.focus(); return; }
@@ -410,7 +391,7 @@ $(function () {
     setTimeout(function () { location.href = 'login.html'; }, 1600);
   });
 
-  /* ---------- CONTACT US ---------- */
+
   $('#formContact').on('submit', function (e) {
     e.preventDefault();
     var $f = $(this);
@@ -423,7 +404,6 @@ $(function () {
     $f[0].reset(); $f.find('.field').removeClass('is-valid'); $('#ctMsg').trigger('input');
   });
 
-  /* ---------- WISHLIST / NOVEL RECOMMENDATION ---------- */
   $('#formWishlist').on('submit', function (e) {
     e.preventDefault();
     var $f = $(this);
@@ -436,7 +416,7 @@ $(function () {
     $f[0].reset(); $f.find('.field').removeClass('is-valid'); $('#wlReason').trigger('input');
   });
 
-  /* ---------- PURCHASE ---------- */
+
   var BOOKS = {
     'Dilan 1990':      { price: 85000,  img: 'Dilan.jpeg' },
     'Laskar Pelangi':  { price: 95000,  img: 'Pelangi.jpeg' },
@@ -446,7 +426,7 @@ $(function () {
     '5 CM':            { price: 88000,  img: '5 CM.jpeg' }
   };
   var PAY = { 'Bank Transfer': ['BCA', 'Mandiri', 'BNI', 'BRI'], 'E-Wallet': ['GoPay', 'OVO', 'DANA', 'ShopeePay'] };
-  var voucher = 0; // discount percent
+  var voucher = 0; 
 
   function updateSummary() {
     var b = BOOKS[$('#buyBook').val()], qty = parseInt($('#buyQty').val(), 10);
@@ -462,14 +442,14 @@ $(function () {
   }
 
   if ($('#formPurchase').length) {
-    // CHANGE: book dropdown -> update cover, title and summary
+   
     $('#buyBook').on('change', function () {
       var b = BOOKS[$(this).val()];
       $('#buyTitle').text(b ? $(this).val() : 'Select a book');
       if (b) $('#buyCover').stop(true).fadeOut(120, function () { $(this).attr('src', b.img).fadeIn(160); });
       updateSummary();
     });
-    // CHANGE: payment method -> rebuild the detail dropdown (bank / e-wallet)
+  
     $('#buyPay').on('change', function () {
       var list = PAY[$(this).val()], $d = $('#buyPayDetail'), $box = $('#payDetailBox');
       if (!list) { $box.slideUp(150); $d.empty(); return; }
@@ -481,7 +461,7 @@ $(function () {
     $('#buyQty').on('keyup input change', updateSummary);
     $('input[name=buyShip], #buyGift').on('change', updateSummary);
 
-    // CLICK: apply voucher
+  
     $('#btnVoucher').on('click', function () {
       var code = $.trim($('#buyVoucher').val()).toUpperCase(), $m = $('#voucherMsg');
       if (code === 'PAGEFLIX10') { voucher = 10; $m.removeClass('error-text').css('color', '#6b6b3a').text('Voucher applied: 10% off!'); }
@@ -489,7 +469,7 @@ $(function () {
       updateSummary();
     });
 
-    // pre-select ?book=Title (coming from the Catalog "Buy" buttons) + prefill logged-in user
+  
     var m = /[?&]book=([^&]+)/.exec(location.search);
     if (m) {
       var title = decodeURIComponent(m[1].replace(/\+/g, ' '));
@@ -525,7 +505,7 @@ $(function () {
     });
   }
 
-  /* ---------- CATALOG: live search (keyup) + genre filter (change) ---------- */
+ 
   function filterCatalog() {
     var q = $.trim($('#searchBook').val()).toLowerCase(), g = $('#filterGenre').val().toLowerCase();
     var shown = 0;
