@@ -1,22 +1,3 @@
-/* =====================================================================
-   PAGE FLIX - Project 2 : Interactive Web (jQuery)
-   ---------------------------------------------------------------------
-   Contents
-   1. Storage helpers (localStorage = fake database for the demo)
-   2. Validation engine  (data-rules attribute on every input)
-   3. EVENT LISTENERS
-        - click      : show/hide password, logout, send code, voucher,
-                       demo fill, close modal, reset
-        - change     : select / radio / checkbox validation, order summary,
-                       catalog genre filter, payment method
-        - mousemove  : 3D tilt on book cards + cursor-following tooltip
-        - keypress   : block wrong characters (digits / letters only)
-        - focus/blur : highlight field, show hint, validate on leave
-        - (extra) keyup/input : password strength, char counter, search,
-                       caps-lock warning
-   4. Form handlers: Register, Login, Forgot Password, Contact Us,
-                     Purchase, Wishlist
-   ===================================================================== */
 $(function () {
   'use strict';
 
