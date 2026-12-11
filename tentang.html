@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Flix - About Us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">Page <span>Flix</span></div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="katalog.html">Catalog</a></li>
+          <li><a href="genre.html">Genre</a></li>
+          <li><a href="purchase.html">Buy Book</a></li>
+          <li><a href="tentang.html" class="active">About Us</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li class="auth-li"><a href="login.html" id="authLink">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <h1>About Us</h1>
+      <div class="ornament">❦ ❦ ❦</div>
+      <p>Every story begins with a single page, but its magic lasts forever.</p>
+    </div>
+
+    <section class="panel">
+      <h2>About Us</h2>
+      <p>PageFlix is a website designed for book lovers to discover and explore a variety of novels. From romance and fantasy to horror and adventure, we provide book descriptions and recommendations to help readers find stories that match their interests.</p>
+      <p>Our goal is to make discovering novels easier, more enjoyable, and more exciting. Whether you are looking for a new favorite story or simply want to explore different genres, PageFlix is here to inspire your reading journey.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Why Choose PageFlix?</h2>
+      <p>PageFlix makes it easier to explore novels through simple descriptions, genre categories, and reading recommendations. Finding your next story has never been easier!</p>
+    </section>
+
+    <section class="panel">
+      <h2>A World of Stories</h2>
+      <p>Every book opens a door to a different world. At PageFlix, you can explore unforgettable characters, exciting adventures, and stories that stay with you long after you finish reading.</p>
+    </section>
+
+    <section class="panel" id="contact">
+      <h2>Contact Us</h2>
+      <form id="formContact" class="js-form" novalidate>
+        <div class="field">
+          <label class="lbl" for="ctName">Your Name</label>
+          <input type="text" id="ctName" name="ctName" data-rules="required|name|min:3" placeholder="Example: Rafi Ahmad" data-keys="letters">
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="ctEmail">Email</label>
+          <input type="email" id="ctEmail" name="ctEmail" data-rules="required|email" placeholder="name@example.com" >
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="ctSubject">Subject</label>
+          <select id="ctSubject" name="ctSubject" data-rules="required" ><option value="">-- Choose --</option><option value="Order Question">Order Question</option><option value="Technical Problem">Technical Problem</option><option value="Partnership">Partnership</option><option value="Other">Other</option></select>
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <fieldset>
+            <legend>Priority</legend>
+            <label class="opt"><input type="radio" name="ctPriority" value="Normal" data-rules="required"> Normal</label><label class="opt"><input type="radio" name="ctPriority" value="Urgent" data-rules="required"> Urgent</label>
+          </fieldset>
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="ctMsg">Message</label>
+          <textarea id="ctMsg" name="ctMsg" data-rules="required|min:20|max:300" placeholder="Write your message here (min. 20 characters)..." data-counter="300"></textarea>
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="opt"><input type="checkbox" id="ctCopy" name="ctCopy" data-rules=""> Send me a copy of this message</label>
+          <span class="error"></span>
+        </div>
+
+        <button type="submit" class="btn">Send Message</button>
+        <div class="success" id="formMsg"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="katalog.html">Catalog</a></li>
+        <li><a href="genre.html">Genre</a></li>
+        <li><a href="purchase.html">Buy Book</a></li>
+        <li><a href="tentang.html">About Us</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+      </ul>
+    </nav>
+    <p style="text-align:center; margin:0;"> &copy; 2026 Page Flix  &amp; Group 3 </p>
+  </footer>
+  <script src="jquery.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Flix - Forgot Password</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">Page <span>Flix</span></div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="katalog.html">Catalog</a></li>
+          <li><a href="genre.html">Genre</a></li>
+          <li><a href="purchase.html">Buy Book</a></li>
+          <li><a href="tentang.html">About Us</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li class="auth-li"><a href="login.html" class="active" id="authLink">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <h1>Forgot Password</h1>
+      <div class="ornament">❦ ❦ ❦</div>
+      <p>We will help you get back into your account.</p>
+    </div>
+
+    <section class="panel">
+      <h2>Reset Your Password</h2>
+      <form id="formForgot" class="js-form" novalidate>
+        <div class="field">
+          <label class="lbl" for="fpEmail">Registered Email</label>
+          <input type="email" id="fpEmail" name="fpEmail" data-rules="required|email" placeholder="name@example.com" >
+          <span class="hint">Enter the email you used to register.</span><span class="error"></span>
+        </div>
+
+        <button type="button" class="btn" id="btnSendCode">Send Verification Code</button>
+        <div id="fpStep2" class="step2" style="display:none">
+        <div class="field">
+          <label class="lbl" for="fpCode">Verification Code</label>
+          <input type="text" id="fpCode" name="fpCode" data-rules="required|digits:6" placeholder="6-digit code" data-keys="digits" maxlength="6">
+          <span class="hint">Check your inbox (demo: the code is shown in a pop-up).</span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="fpPass">New Password</label>
+          <div class="pw-wrap"><input type="password" id="fpPass" name="fpPass" data-rules="required|password" placeholder="••••••" ><button type="button" class="toggle-pw" data-target="#fpPass">Show</button></div>
+          <span class="hint">Minimum 6 characters, at least 1 letter and 1 number.</span><span class="error"></span>
+        </div>
+
+        <div class="strength" id="pwStrength"><span class="bar"></span><em>Password strength</em></div>
+        <div class="field">
+          <label class="lbl" for="fpPass2">Confirm New Password</label>
+          <div class="pw-wrap"><input type="password" id="fpPass2" name="fpPass2" data-rules="required|match:#fpPass" placeholder="••••••" ><button type="button" class="toggle-pw" data-target="#fpPass2">Show</button></div>
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+          <button type="submit" class="btn">Reset Password</button>
+        </div>
+        <div class="success" id="formMsg"></div>
+        <p class="alt-link"><a href="login.html">Back to login</a></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="katalog.html">Catalog</a></li>
+        <li><a href="genre.html">Genre</a></li>
+        <li><a href="purchase.html">Buy Book</a></li>
+        <li><a href="tentang.html">About Us</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+      </ul>
+    </nav>
+    <p style="text-align:center; margin:0;"> &copy; 2026 Page Flix  &amp; Group 3 </p>
+  </footer>
+
+  <script src="jquery.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

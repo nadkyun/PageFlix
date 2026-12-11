@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Flix - Register</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">Page <span>Flix</span></div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="katalog.html">Catalog</a></li>
+          <li><a href="genre.html">Genre</a></li>
+          <li><a href="purchase.html">Buy Book</a></li>
+          <li><a href="tentang.html">About Us</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li class="auth-li"><a href="login.html" class="active" id="authLink">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <h1>Join Page Flix</h1>
+      <div class="ornament">❦ ❦ ❦</div>
+      <p>Create an account to buy books and save your wishlist.</p>
+    </div>
+
+    <section class="panel">
+      <h2>Create Your Account</h2>
+      <form id="formRegister" class="js-form" novalidate>
+        <div class="field">
+          <label class="lbl" for="regName">Full Name</label>
+          <input type="text" id="regName" name="regName" data-rules="required|name|min:3" placeholder="Example: Rafi Ahmad" data-keys="letters">
+          <span class="hint">Letters only, minimum 3 characters.</span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="regUser">Username</label>
+          <input type="text" id="regUser" name="regUser" data-rules="required|username" placeholder="Example: rafi_99" autocomplete="off">
+          <span class="hint">4-15 characters: letters, numbers, underscore.</span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="regEmail">Email</label>
+          <input type="email" id="regEmail" name="regEmail" data-rules="required|email" placeholder="name@example.com" >
+          <span class="hint">We will use this for password recovery.</span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="regPhone">Phone Number</label>
+          <input type="tel" id="regPhone" name="regPhone" data-rules="required|phone" placeholder="08123456789" data-keys="digits" maxlength="14">
+          <span class="hint">Indonesian mobile number, digits only.</span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="regDob">Date of Birth</label>
+          <input type="date" id="regDob" name="regDob" data-rules="required|date" placeholder="" >
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <fieldset>
+            <legend>Gender</legend>
+            <label class="opt"><input type="radio" name="regGender" value="Male" data-rules="required"> Male</label><label class="opt"><input type="radio" name="regGender" value="Female" data-rules="required"> Female</label><label class="opt"><input type="radio" name="regGender" value="Other" data-rules="required"> Prefer not to say</label>
+          </fieldset>
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="regGenre">Favorite Genre</label>
+          <select id="regGenre" name="regGenre" data-rules="required" ><option value="">-- Choose --</option><option value="Romance">Romance</option><option value="Fiction">Fiction</option><option value="Horror">Horror</option><option value="Fantasy">Fantasy</option><option value="Biography">Biography</option><option value="Adventure">Adventure</option></select>
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="regPass">Password</label>
+          <div class="pw-wrap"><input type="password" id="regPass" name="regPass" data-rules="required|password" placeholder="••••••" ><button type="button" class="toggle-pw" data-target="#regPass">Show</button></div>
+          <span class="hint">Minimum 6 characters, at least 1 letter and 1 number.</span><span class="error"></span>
+        </div>
+
+        <div class="strength" id="pwStrength"><span class="bar"></span><em>Password strength</em></div>
+        <div class="field">
+          <label class="lbl" for="regPass2">Confirm Password</label>
+          <div class="pw-wrap"><input type="password" id="regPass2" name="regPass2" data-rules="required|match:#regPass" placeholder="••••••" ><button type="button" class="toggle-pw" data-target="#regPass2">Show</button></div>
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="opt"><input type="checkbox" id="regTerms" name="regTerms" data-rules="required"> I agree to the terms and conditions.</label>
+          <span class="error"></span>
+        </div>
+
+        <button type="submit" class="btn" id="btnRegister">Create Account</button>
+        <button type="reset" class="btn btn-ghost">Reset</button>
+        <div class="success" id="formMsg"></div>
+        <p class="alt-link">Already have an account? <a href="login.html">Login here</a></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="katalog.html">Catalog</a></li>
+        <li><a href="genre.html">Genre</a></li>
+        <li><a href="purchase.html">Buy Book</a></li>
+        <li><a href="tentang.html">About Us</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+      </ul>
+    </nav>
+    <p style="text-align:center; margin:0;"> &copy; 2026 Page Flix  &amp; Group 3 </p>
+  </footer>
+
+  <script src="jquery.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

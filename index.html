@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Flix - Novel Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- METODE 1: file CSS eksternal -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- METODE 2: style tag (internal) - 5+ properti untuk tiap kategori -->
+  <style>
+    .hero {
+      /* Background Properties */
+      background-color: #3b2417;
+      background-image: linear-gradient(rgba(43,29,20,.72), rgba(43,29,20,.82)),
+        repeating-linear-gradient(45deg, #5b3a29 0 12px, #4a2e20 12px 24px);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      /* Text and Font Properties */
+      color: #f4ecd8;
+      text-align: center;
+      font-family: "Playfair Display", Georgia, serif;
+      letter-spacing: 3px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,.6);
+
+      /* Dimension Properties */
+      width: 100%;
+      min-height: 420px;
+      max-width: 100%;
+      height: auto;
+      padding: 90px 24px;
+
+      /* Positioning Properties */
+      position: relative;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .hero h1 { color: #b08d57; font-size: 3.6rem; }
+    .hero p { text-align: center; max-width: 640px; margin: 18px auto 28px; font-size: 1.15rem; }
+    .hero::after {
+      content: "❦";
+      position: absolute;
+      right: 40px;
+      bottom: 10px;
+      font-size: 6rem;
+      color: rgba(176,141,87,.25);
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" autoplay loop>
+    <source src="BG-audio.mpeg" type="audio/mpeg">
+</audio>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">Page <span>Flix</span></div>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="katalog.html">Catalog</a></li>
+          <li><a href="genre.html">Genre</a></li>
+          <li><a href="purchase.html">Buy Book</a></li>
+          <li><a href="tentang.html">About Us</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li class="auth-li"><a href="login.html" id="authLink">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>Page Flix</h1>
+    <p>Step into a world of timeless stories, unforgettable characters, and beautiful words. Discover your next favorite book and let every page take you on a new adventure.</p>
+    <a href="katalog.html" class="btn">Explore the Catalog</a>
+  </div>
+
+  <!-- METODE 3: inline style - 5+ properti untuk tiap kategori -->
+  <div style="
+      background-color: #7a2e2e;
+      background-image: linear-gradient(90deg, #7a2e2e, #5a1f1f, #7a2e2e);
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      background-position: center;
+      color: #f4ecd8;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      letter-spacing: 2px;
+      text-align: center;
+      width: 100%;
+      height: 56px;
+      min-height: 56px;
+      max-height: 56px;
+      max-width: 100%;
+      line-height: 56px;
+      position: relative;
+      top: -2px;
+      left: 0;
+      z-index: 5;
+      border-bottom: 3px double #b08d57;">
+    ✦ &nbsp; Every book holds a story. Every story leaves a memory &nbsp; ✦
+  </div>
+
+  <main>
+    <section class="panel">
+      <div class="page-title">
+        <h2>Welcom to Page Flix!</h2>
+        <div class="ornament">❦ ❦ ❦</div>
+      </div>
+      <p>At Page Flix, we bring together a collection of popular novels, from heartwarming Indonesian stories like Dilan 1990, Habibie & Ainun, and Laskar Pelangi to magical adventures like Harry Potter, thrilling mysteries like Danur, and inspiring journeys like 5 CM. Discover the stories behind your favorite characters and explore different worlds through the pages of a book.</p>
+      <blockquote>“Every story has a world waiting to be discovered.”</blockquote>
+
+      <h3>Why Choose Us?</h3>
+      <ul class="vintage">
+        <li>A Diverse Collection — Explore Indonesian novels and international favorites.</li>
+        <li>Something for Everyone — From romance and friendship to fantasy, horror, and adventure.</li>
+        <li>Stories Worth Remembering — Discover books that inspire emotions, imagination, and unforgettable memories.</li>
+        <li>Find Your Next Favorite — Explore our catalog and choose a story that matches your interests.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Trending Novels</h2>
+      <div class="grid">
+        <div class="book-card">
+          <div class="cover c1">
+            <img src="Dilan.jpeg" alt="Dilan 1990">
+            <h3>Dilan 1990</h3>
+            <span class="Genre">Romansa</span>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <div class="cover c2">
+            <img src="Pelangi.jpeg" alt="Laskar Pelangi">
+            <h3>Laskar Pelangi</h3>
+            <span class="Genre">Fiction</span>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <div class="cover c3">
+            <img src="Danur.jpeg" alt="Danur">
+            <h3>Danur</h3>
+            <span class="Genre">Horror</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reading-community">
+  <h2>Your Next Favorite Story Awaits</h2>
+  <blockquote>
+    "Every movie has a story waiting to touch your heart."
+  </blockquote>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="katalog.html">Catalog</a></li>
+        <li><a href="genre.html">Genre</a></li>
+        <li><a href="purchase.html">Buy Book</a></li>
+        <li><a href="tentang.html">About Us</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+      </ul>
+    </nav>
+    <p style="text-align:center; margin:0;"> &copy; 2026 Page Flix  &amp; Group 3 </p>
+  </footer>
+
+  <script src="jquery.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

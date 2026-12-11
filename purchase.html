@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Flix - Buy Book</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">Page <span>Flix</span></div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="katalog.html">Catalog</a></li>
+          <li><a href="genre.html">Genre</a></li>
+          <li><a href="purchase.html" class="active">Buy Book</a></li>
+          <li><a href="tentang.html">About Us</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li class="auth-li"><a href="login.html" id="authLink">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <h1>Buy a Book</h1>
+      <div class="ornament">❦ ❦ ❦</div>
+      <p>Pick a novel, fill in your delivery details, and we will send it to you.</p>
+    </div>
+
+    <section class="panel">
+      <h2>Order a Book</h2>
+      <div class="buy-layout">
+        <form id="formPurchase" class="js-form" novalidate>
+        <div class="field">
+          <label class="lbl" for="buyBook">Choose Book</label>
+          <select id="buyBook" name="buyBook" data-rules="required" ><option value="">-- Choose --</option><option value="Dilan 1990">Dilan 1990 - Rp 85.000</option><option value="Laskar Pelangi">Laskar Pelangi - Rp 95.000</option><option value="Danur">Danur - Rp 78.000</option><option value="Harry Potter">Harry Potter - Rp 120.000</option><option value="Habibie &amp; Ainun">Habibie &amp; Ainun - Rp 90.000</option><option value="5 CM">5 CM - Rp 88.000</option></select>
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="buyQty">Quantity (1-10)</label>
+          <input type="text" id="buyQty" name="buyQty" data-rules="required|qty" placeholder="1" data-keys="digits" maxlength="2" value="1">
+          <span class="hint">Digits only.</span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="buyName">Receiver Name</label>
+          <input type="text" id="buyName" name="buyName" data-rules="required|name|min:3" placeholder="Full name" data-keys="letters">
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="buyPhone">Phone Number</label>
+          <input type="tel" id="buyPhone" name="buyPhone" data-rules="required|phone" placeholder="08123456789" data-keys="digits" maxlength="14">
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="buyAddr">Delivery Address</label>
+          <textarea id="buyAddr" name="buyAddr" data-rules="required|min:10|max:200" placeholder="Street, number, district..." data-counter="200"></textarea>
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="buyCity">City</label>
+          <input type="text" id="buyCity" name="buyCity" data-rules="required|min:3" placeholder="Jakarta" >
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="buyZip">Postal Code</label>
+          <input type="text" id="buyZip" name="buyZip" data-rules="required|zip" placeholder="12345" data-keys="digits" maxlength="5">
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <fieldset>
+            <legend>Shipping Method</legend>
+            <label class="opt"><input type="radio" name="buyShip" value="15000" data-rules="required"> Regular (Rp 15.000)</label><label class="opt"><input type="radio" name="buyShip" value="30000" data-rules="required"> Express (Rp 30.000)</label>
+          </fieldset>
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="buyPay">Payment Method</label>
+          <select id="buyPay" name="buyPay" data-rules="required" ><option value="">-- Choose --</option><option value="Bank Transfer">Bank Transfer</option><option value="E-Wallet">E-Wallet</option><option value="COD">Cash on Delivery</option></select>
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+          <div class="field" id="payDetailBox" style="display:none">
+            <label class="lbl" for="buyPayDetail" id="payDetailLabel">Bank</label>
+            <select id="buyPayDetail" name="buyPayDetail" data-rules="required"></select>
+            <span class="hint"></span><span class="error"></span>
+          </div>
+          <div class="field">
+            <label class="lbl" for="buyVoucher">Voucher Code (optional)</label>
+            <div class="pw-wrap"><input type="text" id="buyVoucher" name="buyVoucher" placeholder="Try PAGEFLIX10"><button type="button" class="toggle-pw" id="btnVoucher">Apply</button></div>
+            <span class="hint"></span><span class="error" id="voucherMsg"></span>
+          </div>
+        <div class="field">
+          <label class="opt"><input type="checkbox" id="buyGift" name="buyGift" data-rules=""> Wrap as a gift (+ Rp 5.000)</label>
+          <span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="opt"><input type="checkbox" id="buyAgree" name="buyAgree" data-rules="required"> I confirm that my order details are correct.</label>
+          <span class="error"></span>
+        </div>
+
+          <button type="submit" class="btn">Place Order</button>
+          <button type="reset" class="btn btn-ghost">Reset</button>
+          <div class="success" id="formMsg"></div>
+        </form>
+
+        <aside class="summary">
+          <div class="book-card tilt">
+            <img id="buyCover" src="Dilan.jpeg" alt="Book cover">
+            <h3 id="buyTitle">Select a book</h3>
+          </div>
+          <table class="sum-table">
+            <tr><td>Price</td><td id="sumPrice">Rp 0</td></tr>
+            <tr><td>Quantity</td><td id="sumQty">0</td></tr>
+            <tr><td>Subtotal</td><td id="sumSub">Rp 0</td></tr>
+            <tr><td>Shipping</td><td id="sumShip">Rp 0</td></tr>
+            <tr><td>Gift wrap</td><td id="sumGift">Rp 0</td></tr>
+            <tr><td>Discount</td><td id="sumDisc">- Rp 0</td></tr>
+            <tr class="total"><td>Total</td><td id="sumTotal">Rp 0</td></tr>
+          </table>
+        </aside>
+      </div>
+    </section>
+
+    <div class="modal" id="receiptModal" style="display:none">
+      <div class="modal-box">
+        <h2>Order Confirmed ✦</h2>
+        <div id="receiptBody"></div>
+        <button type="button" class="btn modal-close">Close</button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="katalog.html">Catalog</a></li>
+        <li><a href="genre.html">Genre</a></li>
+        <li><a href="purchase.html">Buy Book</a></li>
+        <li><a href="tentang.html">About Us</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+      </ul>
+    </nav>
+    <p style="text-align:center; margin:0;"> &copy; 2026 Page Flix  &amp; Group 3 </p>
+  </footer>
+
+  <script src="jquery.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

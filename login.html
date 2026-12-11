@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Flix - Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">Page <span>Flix</span></div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="katalog.html">Catalog</a></li>
+          <li><a href="genre.html">Genre</a></li>
+          <li><a href="purchase.html">Buy Book</a></li>
+          <li><a href="tentang.html">About Us</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li class="auth-li"><a href="login.html" class="active" id="authLink">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <h1>Welcome Back</h1>
+      <div class="ornament">❦ ❦ ❦</div>
+      <p>Login to continue your reading journey.</p>
+    </div>
+
+    <section class="panel">
+      <h2>Login</h2>
+      <p class="demo-note">Demo account: username <strong>demo</strong> / password <strong>demo123</strong>
+        <button type="button" class="btn btn-sm demo-fill">Fill demo account</button></p>
+      <form id="formLogin" class="js-form" novalidate>
+        <div class="field">
+          <label class="lbl" for="loginId">Username or Email</label>
+          <input type="text" id="loginId" name="loginId" data-rules="required|min:4" placeholder="demo or demo@pageflix.com" autocomplete="username">
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="loginPass">Password</label>
+          <div class="pw-wrap"><input type="password" id="loginPass" name="loginPass" data-rules="required|min:6" placeholder="••••••" autocomplete="current-password"><button type="button" class="toggle-pw" data-target="#loginPass">Show</button></div>
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="capslock" id="capsWarn">⚠ Caps Lock is on</div>
+        <div class="field">
+          <label class="opt"><input type="checkbox" id="loginRemember" name="loginRemember" data-rules=""> Remember me on this device</label>
+          <span class="error"></span>
+        </div>
+
+        <button type="submit" class="btn" id="btnLogin">Login</button>
+        <div class="success" id="formMsg"></div>
+        <p class="alt-link"><a href="forgot.html">Forgot password?</a> &nbsp;|&nbsp; No account yet? <a href="register.html">Register</a></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="katalog.html">Catalog</a></li>
+        <li><a href="genre.html">Genre</a></li>
+        <li><a href="purchase.html">Buy Book</a></li>
+        <li><a href="tentang.html">About Us</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+      </ul>
+    </nav>
+    <p style="text-align:center; margin:0;"> &copy; 2026 Page Flix  &amp; Group 3 </p>
+  </footer>
+
+  <script src="jquery.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

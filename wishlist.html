@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Flix - Wishlist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">Page <span>Flix</span></div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="katalog.html">Catalog</a></li>
+          <li><a href="genre.html">Genre</a></li>
+          <li><a href="purchase.html">Buy Book</a></li>
+          <li><a href="tentang.html">About Us</a></li>
+          <li><a href="wishlist.html" class="active">Wishlist</a></li>
+          <li class="auth-li"><a href="login.html" id="authLink">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <h1>Novel Recommendation Form</h1>
+      <div class="ornament">❦ ❦ ❦</div>
+      <p>Your recommendation will be reviewed by the page flix team.</p>
+    </div>
+
+    <section class="panel">
+      <h2>Novel Recommendation Form</h2>
+
+      <form id="formWishlist" class="js-form" novalidate>
+        <div class="field">
+          <label class="lbl" for="wlTitle">Novel Title</label>
+          <input type="text" id="wlTitle" name="wlTitle" data-rules="required|min:2" placeholder="Example: Bumi Manusia" >
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="wlEmail">Your Email</label>
+          <input type="email" id="wlEmail" name="wlEmail" data-rules="required|email" placeholder="name@example.com" >
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="wlGenre">Favorite Genre</label>
+          <select id="wlGenre" name="wlGenre" data-rules="required" ><option value="">-- Choose --</option><option value="Romance">Romance</option><option value="Horror">Horror</option><option value="Adventure">Adventure</option><option value="Fantasy">Fantasy</option></select>
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <fieldset>
+            <legend>Purpose</legend>
+            <label class="opt"><input type="radio" name="wlPurpose" value="Add to Catalog" data-rules="required"> Add to Catalog</label><label class="opt"><input type="radio" name="wlPurpose" value="Novel Review" data-rules="required"> Novel Review</label><label class="opt"><input type="radio" name="wlPurpose" value="Book Discussion" data-rules="required"> Book Discussion</label>
+          </fieldset>
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="wlReason">Why is it good?</label>
+          <textarea id="wlReason" name="wlReason" data-rules="required|min:15|max:300" placeholder="Write your reasons here..." data-counter="300"></textarea>
+          <span class="hint"></span><span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label class="opt"><input type="checkbox" id="wlAgree" name="wlAgree" data-rules="required"> I agree to the terms and conditions.</label>
+          <span class="error"></span>
+        </div>
+
+        <button type="submit" class="btn">Send Recommendation</button>
+        <div class="success" id="formMsg"></div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Contact and  Social Media</h2>
+      <ul class="vintage">
+        <li>Email: contact@pageflix.com</li>
+        <li>Instagram: @page.flix</li>
+        <li>Twitter: @page.flix</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="katalog.html">Catalog</a></li>
+        <li><a href="genre.html">Genre</a></li>
+        <li><a href="purchase.html">Buy Book</a></li>
+        <li><a href="tentang.html">About Us</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+      </ul>
+    </nav>
+    <p style="text-align:center; margin:0;"> &copy; 2026 Page Flix  &amp; Group 3 </p>
+  </footer>
+
+  <script src="jquery.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

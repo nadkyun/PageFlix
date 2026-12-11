@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Flix - Catalog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">Page <span>Flix</span></div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="katalog.html" class="active">Catalog</a></li>
+          <li><a href="genre.html">Genre</a></li>
+          <li><a href="purchase.html">Buy Book</a></li>
+          <li><a href="tentang.html">About Us</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li class="auth-li"><a href="login.html" id="authLink">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <h1>Catalog</h1>
+      <div class="ornament">❦ ❦ ❦</div>
+      <p>Discover capitivsting stories, unforgettable characters, and exciting adventures in out novel collection</p>
+    </div>
+
+    <section class="panel">
+      <h2>Recommendation</h2>
+      <div class="filter-bar">
+        <div class="field">
+          <label class="lbl" for="searchBook">Search title or author</label>
+          <input type="text" id="searchBook" placeholder="Type to search...">
+        </div>
+        <div class="field">
+          <label class="lbl" for="filterGenre">Filter by genre</label>
+          <select id="filterGenre">
+            <option value="all">All genres</option>
+            <option>Romance</option><option>Fiction</option><option>Horror</option>
+            <option>Fantasy</option><option>Biography</option><option>Adventure</option>
+          </select>
+        </div>
+      </div>
+      <p class="no-result" id="noResult" style="display:none">No novels match your search.</p>
+
+      <div class="grid">
+          <div class="book-card">
+            <img src="Harry Potter.jpeg" alt="Harry Potter">
+            <h3>Harry Potter</h3>
+            <span class="Genre">Fantasy</span>
+            <a href="purchase.html?book=Harry%20Potter" class="btn btn-sm buy-btn">Buy</a>
+          </div>
+          
+          <div class="book-card">
+            <img src="Danur.jpeg" alt="Danur">
+            <h3>Danur</h3>
+            <span class="Genre">Horror</span>
+            <a href="purchase.html?book=Danur" class="btn btn-sm buy-btn">Buy</a>
+          </div>
+
+          <div class="book-card">
+            <img src="Pelangi.jpeg" alt="Laskar Pelangi">
+            <h3>Laskar Pelangi</h3>
+            <span class="Genre">Fiction</span>
+            <a href="purchase.html?book=Laskar%20Pelangi" class="btn btn-sm buy-btn">Buy</a>
+          </div>
+
+          <div class="book-card">
+            <img src="Dilan.jpeg" alt="Dilan 1990">
+            <h3>Dilan 1990</h3>
+            <span class="Genre">Romance</span>
+            <a href="purchase.html?book=Dilan%201990" class="btn btn-sm buy-btn">Buy</a>
+          </div>
+
+          <div class="book-card">
+            <img src="Habibie & Ainun.jpeg" alt="Habibie & Ainun">
+            <h3>Habibie & Ainun</h3>
+            <span class="Genre">Biography</span>
+            <a href="purchase.html?book=Habibie%20%26%20Ainun" class="btn btn-sm buy-btn">Buy</a>
+          </div>
+
+          <div class="book-card">
+            <img src="5 CM.jpeg" alt="5 CM">
+            <h3>5 CM</h3>
+            <span class="Genre">Adventure</span>
+            <a href="purchase.html?book=5%20CM" class="btn btn-sm buy-btn">Buy</a>
+          </div>
+      </div>
+    </section>
+
+    <section class="panel">
+  <h2>Dilan 1990 - Official Trailer</h2>
+  <p>
+    Step into the world of Dilan 1990 and discover
+    a nostalgic story of young love.
+  </p>
+
+  <div class="trailer-container">
+  <iframe
+    src="https://www.youtube.com/embed/X_b-wNkz4DU"
+    title="Dilan 1990 Official Trailer"
+    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+</div>
+
+</section>
+
+    <section class="panel">
+      <h2>Page Flix Collection</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Discover your favorite stories from the best novel collection</caption>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Genre</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Dilan 1990</td>
+              <td>Pidi Baiq & Titien Wattimena</td>
+              <td>Romance</td>
+            </tr>
+
+            <tr>
+              <td>2</td>
+              <td>Laskar Pelangi</td>
+              <td>Andrea Hirata</td>
+              <td>Fiction</td>
+            </tr>
+
+            <tr>
+              <td>3</td>
+              <td>Danur</td>
+              <td>Manoj Punjabi & Risa Saraswati</td>
+              <td>Horror</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Harry Potter</td>
+              <td>J.K. Rowling</td>
+              <td>Fantasy</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Habibie & Ainun</td>
+              <td>B.J. Habibie</td>
+              <td>Biography</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>5 CM</td>
+              <td>Sunil Soraya</td>
+              <td>Adventure</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Catalog Guide</h2>
+      <ul class="vintage">
+        <li><strong>Search:</strong> Use the list above to find your favorite genre.</li>
+        <li><strong>Regular Updates:</strong> New novel collections are added at the beginning of every month.</li>
+      </ul>
+      <p>Have a novel recommendation? <a href="wishlist.html">Wishlist</a> Send us a message on the Contact page to suggest new titles for our catalog.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="katalog.html">Catalog</a></li>
+        <li><a href="genre.html">Genre</a></li>
+        <li><a href="purchase.html">Buy Book</a></li>
+        <li><a href="tentang.html">About Us</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+      </ul>
+    </nav>
+    <p style="text-align:center; margin:0;"> &copy; 2026 Page Flix  &amp; Group 3 </p>
+  </footer>
+
+  <script src="jquery.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
