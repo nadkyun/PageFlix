@@ -1,9 +1,7 @@
 $(function () {
   'use strict';
 
-  /* ------------------------------------------------------------------
-     1. STORAGE HELPERS
-  ------------------------------------------------------------------ */
+  /*1. STORAGE HELPERS*/
   var KEY = { users: 'pf_users', session: 'pf_session', orders: 'pf_orders',
               msgs: 'pf_messages', reset: 'pf_reset', wish: 'pf_wishlist', lock: 'pf_lock' };
 
